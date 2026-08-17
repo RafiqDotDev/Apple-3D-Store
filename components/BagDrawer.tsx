@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { X, ShoppingBag, Trash2, CheckCircle2, ArrowRight } from 'lucide-react';
-import { AppleApp } from '../data/appleStoreData';
+import { AppleApp } from '@/data/appleStoreData';
 
 interface BagDrawerProps {
   isOpen: boolean;
@@ -34,7 +34,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/30 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full max-w-md h-full liquid-glass-panel border-l border-white/80 p-6 overflow-y-auto flex flex-col justify-between shadow-2xl">
+      <div className="w-full max-w-md h-full liquid-glass-panel border-l border-white/80 p-4 sm:p-6 overflow-y-auto flex flex-col justify-between shadow-2xl">
         
         <div>
           {/* Header */}

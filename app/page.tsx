@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Header } from './components/Header';
-import { AppleStoreEngine } from './components/AppleStoreEngine';
-import { AppDetailModal } from './components/AppDetailModal';
-import { TechSpecsDrawer } from './components/TechSpecsDrawer';
-import { BagDrawer } from './components/BagDrawer';
-import { SearchModal } from './components/SearchModal';
-import { APPLE_PRODUCTS, APPLE_APPS, AppleApp, AppleProduct } from './data/appleStoreData';
+import { Header } from '@/components/Header';
+import { AppleStoreEngine } from '@/components/AppleStoreEngine';
+import { AppDetailModal } from '@/components/AppDetailModal';
+import { TechSpecsDrawer } from '@/components/TechSpecsDrawer';
+import { BagDrawer } from '@/components/BagDrawer';
+import { SearchModal } from '@/components/SearchModal';
+import { APPLE_PRODUCTS, APPLE_APPS, AppleApp, AppleProduct } from '@/data/appleStoreData';
 import { Sparkles, Shield, Cpu, RefreshCw } from 'lucide-react';
 
 export default function Home() {
@@ -45,7 +45,7 @@ export default function Home() {
 
   const handleSelectProduct = (productId: string) => {
     setActiveProductId(productId);
-    const prodIdx = APPLE_PRODUCTS.findIndex((p) => p.id === productId);
+    const prodIdx = APPLE_PRODUCTS.findIndex((p: AppleProduct) => p.id === productId);
     if (prodIdx !== -1) {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       const targetY = (prodIdx / (APPLE_PRODUCTS.length - 1)) * totalHeight;
@@ -67,7 +67,7 @@ export default function Home() {
     setDownloadedApps([]);
   };
 
-  const activeProduct = APPLE_PRODUCTS.find((p) => p.id === activeProductId) || APPLE_PRODUCTS[0];
+  const activeProduct = APPLE_PRODUCTS.find((p: AppleProduct) => p.id === activeProductId) || APPLE_PRODUCTS[0];
 
   return (
     <main className="relative min-h-screen bg-[#f5f5f7] text-[#1d1d1f] selection:bg-blue-600 selection:text-white">
@@ -89,22 +89,22 @@ export default function Home() {
 
       {/* 3D Scroll-Driven Diorama Engine & Product Store */}
       <AppleStoreEngine
-        onSelectApp={(app) => setSelectedApp(app)}
-        onOpenSpecs={(product) => {
+        onSelectApp={(app: AppleApp) => setSelectedApp(app)}
+        onOpenSpecs={(product: AppleProduct) => {
           setSpecProduct(product);
           setIsSpecsOpen(true);
         }}
         downloadedAppIds={downloadedApps.map((a) => a.id)}
         activeProductId={activeProductId}
-        onProductChange={(id) => setActiveProductId(id)}
+        onProductChange={(id: string) => setActiveProductId(id)}
       />
 
       {/* Footer Section */}
-      <footer className="relative z-30 border-t border-black/10 bg-[#f5f5f7] py-12 px-6 sm:px-12 text-zinc-600 text-xs">
+      <footer className="relative z-30 border-t border-black/10 bg-[#f5f5f7] py-8 sm:py-12 px-4 sm:px-12 text-zinc-600 text-xs">
         <div className="max-w-7xl mx-auto space-y-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-black/10">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-black/10 text-center sm:text-left">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-blue-600/10 text-blue-600 border border-blue-500/20 flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-lg bg-blue-600/10 text-blue-600 border border-blue-500/20 flex items-center justify-center font-bold flex-shrink-0">
                 
               </div>
               <div>
@@ -113,7 +113,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex items-center gap-6 text-zinc-600 font-medium">
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-6 text-zinc-600 font-medium text-xs">
               <button onClick={() => setIsSearchOpen(true)} className="hover:text-black transition-colors">
                 Search Apps (⌘K)
               </button>
@@ -132,9 +132,9 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-zinc-500 text-[11px]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-zinc-500 text-[11px] text-center sm:text-left">
             <p>Copyright © 2026 Apple Inc. All rights reserved. Built with lets-scroll engine & spatial diorama design.</p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <span>Privacy Policy</span>
               <span>Terms of Sale</span>
               <span>Legal</span>
@@ -169,7 +169,7 @@ export default function Home() {
       <SearchModal
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
-        onSelectApp={(app) => {
+        onSelectApp={(app: AppleApp) => {
           setIsSearchOpen(false);
           setSelectedApp(app);
         }}

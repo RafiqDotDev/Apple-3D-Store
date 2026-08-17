@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { Search, X, Star, Download, Sparkles, Filter } from 'lucide-react';
-import { APPLE_APPS, AppleApp } from '../data/appleStoreData';
+import { APPLE_APPS, AppleApp } from '@/data/appleStoreData';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -36,8 +36,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-slate-900/30 backdrop-blur-2xl animate-in fade-in duration-200">
-      <div className="w-full max-w-3xl liquid-glass-panel rounded-[32px] overflow-hidden flex flex-col max-h-[80vh] shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 sm:pt-28 px-3 sm:px-4 bg-slate-900/30 backdrop-blur-2xl animate-in fade-in duration-200">
+      <div className="w-full max-w-3xl liquid-glass-panel rounded-[32px] overflow-hidden flex flex-col max-h-[82vh] sm:max-h-[80vh] shadow-2xl">
         
         {/* Search Bar Input */}
         <div className="p-4 sm:p-6 border-b border-white/60 flex items-center gap-3">

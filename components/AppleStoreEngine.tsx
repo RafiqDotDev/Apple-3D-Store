@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { APPLE_PRODUCTS, APPLE_APPS, AppleApp, AppleProduct } from '../data/appleStoreData';
+import { APPLE_PRODUCTS, APPLE_APPS, AppleApp, AppleProduct } from '@/data/appleStoreData';
 import { Star, Download, Sparkles, ChevronRight, SlidersHorizontal, Eye, Shield, Check } from 'lucide-react';
 
 interface AppleStoreEngineProps {
@@ -67,8 +67,8 @@ export const AppleStoreEngine: React.FC<AppleStoreEngineProps> = ({
       </div>
 
       {/* Fixed 3D Diorama Stage Display */}
-      <div className="fixed inset-0 z-10 pointer-events-none flex items-center justify-center p-4 sm:p-8 pt-20">
-        <div className="relative w-full max-w-6xl aspect-[16/9] rounded-[36px] overflow-hidden shadow-2xl shadow-blue-900/15 border-2 border-white/80 group bg-white/40 backdrop-blur-md">
+      <div className="fixed inset-0 z-10 pointer-events-none flex items-center justify-center p-3 sm:p-8 pt-24 sm:pt-20">
+        <div className="relative w-full max-w-6xl aspect-[4/3] sm:aspect-[16/9] rounded-3xl sm:rounded-[36px] overflow-hidden shadow-2xl shadow-blue-900/15 border border-white/80 group bg-white/40 backdrop-blur-md">
           
           {/* Diorama Stills with Smooth Fade Transitions */}
           {APPLE_PRODUCTS.map((prod, idx) => {
@@ -92,18 +92,19 @@ export const AppleStoreEngine: React.FC<AppleStoreEngineProps> = ({
           })}
 
           {/* Spatial Holographic Badge on Top Corner */}
-          <div className="absolute top-6 right-6 z-20 px-4 py-2 rounded-full liquid-badge text-xs font-bold text-[#1d1d1f] flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping" />
-            <span>{activeProduct.badge}</span>
+          <div className="absolute top-3 sm:top-6 right-3 sm:right-6 z-20 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full liquid-badge text-[10px] sm:text-xs font-bold text-[#1d1d1f] flex items-center gap-1.5 sm:gap-2">
+            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-blue-600 animate-ping" />
+            <span className="truncate max-w-[120px] sm:max-w-none">{activeProduct.badge}</span>
           </div>
 
           {/* Interactive Hardware Specs Trigger on Diorama */}
           <button
             onClick={() => onOpenSpecs(activeProduct)}
-            className="absolute bottom-6 right-6 z-20 px-5 py-2.5 rounded-full liquid-button-ghost text-[#1d1d1f] font-bold text-xs flex items-center gap-2 transition-all hover:scale-105 pointer-events-auto"
+            className="absolute bottom-3 sm:bottom-6 right-3 sm:right-6 z-20 px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-full liquid-button-ghost text-[#1d1d1f] font-bold text-[11px] sm:text-xs flex items-center gap-1.5 sm:gap-2 transition-all hover:scale-105 pointer-events-auto shadow-md"
           >
-            <SlidersHorizontal className="w-4 h-4 text-blue-600" />
-            <span>Hardware Specs ({activeProduct.price})</span>
+            <SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600" />
+            <span className="hidden xs:inline sm:inline">Specs ({activeProduct.price})</span>
+            <span className="xs:hidden sm:hidden">Specs</span>
           </button>
         </div>
       </div>
@@ -117,35 +118,35 @@ export const AppleStoreEngine: React.FC<AppleStoreEngineProps> = ({
           return (
             <section
               key={prod.id}
-              className="h-screen w-full flex items-center justify-between px-6 sm:px-12 lg:px-20 max-w-7xl mx-auto"
+              className="min-h-screen w-full flex flex-col md:flex-row items-center justify-center md:justify-between px-4 sm:px-10 lg:px-20 py-24 sm:py-0 max-w-7xl mx-auto gap-6 md:gap-8"
             >
               {/* Left Column: Copy & Section Info */}
               <div
-                className={`max-w-xl space-y-5 transition-all duration-700 pointer-events-auto ${
+                className={`max-w-xl space-y-4 sm:space-y-5 transition-all duration-700 pointer-events-auto ${
                   isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 }`}
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-badge">
-                  <Sparkles className="w-4 h-4 text-purple-600" />
-                  <span className="text-[11px] font-bold text-purple-900 tracking-wider uppercase">
+                <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full liquid-badge">
+                  <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-600" />
+                  <span className="text-[10px] sm:text-[11px] font-bold text-purple-900 tracking-wider uppercase">
                     {prod.eyebrow}
                   </span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl font-extrabold text-[#1d1d1f] tracking-tight leading-tight">
+                <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#1d1d1f] tracking-tight leading-tight">
                   {prod.title}
                 </h1>
 
-                <p className="text-base text-[#424245] font-medium leading-relaxed">
+                <p className="text-xs sm:text-base text-[#424245] font-medium leading-relaxed">
                   {prod.body}
                 </p>
 
                 {/* Tech Pills */}
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
                   {prod.tags.map((tag, tIdx) => (
                     <span
                       key={tIdx}
-                      className="px-3.5 py-1 rounded-full liquid-badge text-xs font-semibold text-[#1d1d1f]"
+                      className="px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full liquid-badge text-[11px] sm:text-xs font-semibold text-[#1d1d1f]"
                     >
                       {tag}
                     </span>
@@ -153,19 +154,66 @@ export const AppleStoreEngine: React.FC<AppleStoreEngineProps> = ({
                 </div>
 
                 {/* Hardware Spec Quick Link */}
-                <div className="pt-2 flex items-center gap-4">
+                <div className="pt-2 flex items-center gap-3 sm:gap-4">
                   <button
                     onClick={() => onOpenSpecs(prod)}
-                    className="px-6 py-3 rounded-full liquid-button font-bold text-xs flex items-center gap-2"
+                    className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-full liquid-button font-bold text-xs flex items-center gap-1.5 sm:gap-2"
                   >
                     <span>Explore {prod.name}</span>
-                    <ChevronRight className="w-4 h-4" />
+                    <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </button>
-                  <span className="text-xs font-bold text-zinc-600">Starting at {prod.price}</span>
+                  <span className="text-[11px] sm:text-xs font-bold text-zinc-600">From {prod.price}</span>
+                </div>
+
+                {/* Mobile Featured Apps Horizontal Strip */}
+                <div className="flex md:hidden flex-col gap-2 pt-4 w-full">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-600">
+                      Featured Apps ({apps.length})
+                    </span>
+                    <span className="text-[9px] text-blue-600 font-bold">Swipe to view</span>
+                  </div>
+                  <div className="flex overflow-x-auto gap-3 pb-2 w-full no-scrollbar snap-x">
+                    {apps.map((app) => {
+                      const isDownloaded = downloadedAppIds.includes(app.id);
+                      return (
+                        <div
+                          key={app.id}
+                          onClick={() => onSelectApp(app)}
+                          className="min-w-[240px] p-3 rounded-2xl liquid-glass-card cursor-pointer flex items-center justify-between gap-2 snap-start flex-shrink-0"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <img
+                              src={app.icon}
+                              alt={app.name}
+                              className="w-10 h-10 rounded-xl object-cover border border-white/80"
+                            />
+                            <div className="overflow-hidden">
+                              <h4 className="text-xs font-bold text-[#1d1d1f] truncate">{app.name}</h4>
+                              <p className="text-[10px] text-zinc-600 truncate">{app.subtitle}</p>
+                            </div>
+                          </div>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onSelectApp(app);
+                            }}
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-bold flex-shrink-0 ${
+                              isDownloaded
+                                ? 'bg-emerald-500/20 text-emerald-800'
+                                : 'liquid-button-ghost'
+                            }`}
+                          >
+                            {isDownloaded ? 'Open' : app.price}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
-              {/* Right Column: Featured App Store Cards Grid */}
+              {/* Right Column: Featured App Store Cards Grid - Tablet & Desktop */}
               <div
                 className={`hidden md:flex flex-col gap-4 w-80 lg:w-96 transition-all duration-700 pointer-events-auto ${
                   isActive ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'
@@ -230,7 +278,7 @@ export const AppleStoreEngine: React.FC<AppleStoreEngineProps> = ({
       </div>
 
       {/* Right-Side Route Navigation Rail */}
-      <div className="fixed right-4 sm:right-8 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-4">
+      <div className="fixed right-2 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-3 sm:gap-4">
         {APPLE_PRODUCTS.map((prod, idx) => {
           const isActive = idx === currentSectionIndex;
           return (
@@ -239,11 +287,11 @@ export const AppleStoreEngine: React.FC<AppleStoreEngineProps> = ({
               onClick={() => scrollToSection(idx)}
               className="group relative flex items-center justify-end"
             >
-              <span className="absolute right-8 px-3.5 py-1 rounded-full liquid-badge text-xs font-bold text-[#1d1d1f] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+              <span className="absolute right-7 sm:right-8 px-3 py-1 rounded-full liquid-badge text-xs font-bold text-[#1d1d1f] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:block">
                 {prod.name}
               </span>
               <div
-                className={`w-4 h-4 rounded-full transition-all duration-300 border ${
+                className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full transition-all duration-300 border ${
                   isActive
                     ? 'bg-blue-600 border-white scale-125 shadow-lg shadow-blue-600/50'
                     : 'bg-white/60 border-white/80 hover:bg-white'

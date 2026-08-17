@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { X, Cpu, Monitor, Shield, Zap, Sparkles } from 'lucide-react';
-import { AppleProduct } from '../data/appleStoreData';
+import { AppleProduct } from '@/data/appleStoreData';
 
 interface TechSpecsDrawerProps {
   product: AppleProduct | null;
@@ -19,7 +19,7 @@ export const TechSpecsDrawer: React.FC<TechSpecsDrawerProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/30 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full max-w-md h-full liquid-glass-panel border-l border-white/80 p-6 overflow-y-auto flex flex-col justify-between shadow-2xl">
+      <div className="w-full max-w-md h-full liquid-glass-panel border-l border-white/80 p-4 sm:p-6 overflow-y-auto flex flex-col justify-between shadow-2xl">
         
         <div>
           {/* Header */}

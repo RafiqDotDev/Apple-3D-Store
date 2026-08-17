@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { X, Star, Download, ShieldCheck, Check, Sparkles, Share2 } from 'lucide-react';
-import { AppleApp } from '../data/appleStoreData';
+import { AppleApp } from '@/data/appleStoreData';
 
 interface AppDetailModalProps {
   app: AppleApp | null;
@@ -65,17 +65,17 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
         </div>
 
         {/* App Info Header */}
-        <div className="px-6 -mt-14 relative z-10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 pb-5 border-b border-white/60">
-          <div className="flex items-end gap-4">
+        <div className="px-4 sm:px-6 -mt-10 sm:-mt-14 relative z-10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 border-b border-white/60">
+          <div className="flex items-end gap-3 sm:gap-4">
             <img
               src={app.icon}
               alt={app.name}
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border-2 border-white shadow-xl object-cover"
+              className="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl sm:rounded-3xl border-2 border-white shadow-xl object-cover flex-shrink-0"
             />
             <div className="flex flex-col">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#1d1d1f] tracking-tight leading-tight">{app.name}</h2>
+              <h2 className="text-lg sm:text-2xl font-extrabold text-[#1d1d1f] tracking-tight leading-tight">{app.name}</h2>
               <p className="text-xs sm:text-sm text-zinc-600 font-medium">{app.subtitle}</p>
-              <p className="text-[11px] text-blue-600 font-bold mt-1">{app.developer}</p>
+              <p className="text-[10px] sm:text-[11px] text-blue-600 font-bold mt-0.5 sm:mt-1">{app.developer}</p>
             </div>
           </div>
 
@@ -83,7 +83,7 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
           <button
             onClick={handleGetClick}
             disabled={isDownloaded || isAuthenticating}
-            className={`px-7 py-2.5 rounded-full font-extrabold text-sm transition-all flex items-center gap-2 ${
+            className={`w-full sm:w-auto justify-center px-6 sm:px-7 py-2 sm:py-2.5 rounded-full font-extrabold text-xs sm:text-sm transition-all flex items-center gap-2 ${
               isDownloaded
                 ? 'bg-emerald-500/20 text-emerald-800 border border-emerald-500/40 cursor-default'
                 : isAuthenticating
@@ -106,32 +106,32 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
         </div>
 
         {/* Scrollable Content Details */}
-        <div className="p-6 overflow-y-auto space-y-6 flex-1 text-sm text-[#424245]">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-5 sm:space-y-6 flex-1 text-xs sm:text-sm text-[#424245]">
           
           {/* Key App Stats Grid */}
-          <div className="grid grid-cols-4 gap-2 p-4 rounded-2xl liquid-badge text-center">
-            <div className="flex flex-col items-center">
-              <span className="text-[10px] text-zinc-500 font-bold uppercase">Rating</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 sm:p-4 rounded-2xl liquid-badge text-center">
+            <div className="flex flex-col items-center p-1">
+              <span className="text-[9px] sm:text-[10px] text-zinc-500 font-bold uppercase">Rating</span>
               <div className="flex items-center gap-1 font-extrabold text-[#1d1d1f] mt-0.5">
                 <span>{app.rating}</span>
                 <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
               </div>
-              <span className="text-[10px] text-zinc-500">({(app.reviewsCount / 1000).toFixed(1)}k)</span>
+              <span className="text-[9px] sm:text-[10px] text-zinc-500">({(app.reviewsCount / 1000).toFixed(1)}k)</span>
             </div>
-            <div className="flex flex-col items-center border-l border-black/10">
-              <span className="text-[10px] text-zinc-500 font-bold uppercase">Age</span>
+            <div className="flex flex-col items-center p-1 border-l border-black/10">
+              <span className="text-[9px] sm:text-[10px] text-zinc-500 font-bold uppercase">Age</span>
               <span className="font-extrabold text-[#1d1d1f] mt-0.5">{app.ageRating}</span>
-              <span className="text-[10px] text-zinc-500">Years Old</span>
+              <span className="text-[9px] sm:text-[10px] text-zinc-500">Years Old</span>
             </div>
-            <div className="flex flex-col items-center border-l border-black/10">
-              <span className="text-[10px] text-zinc-500 font-bold uppercase">Category</span>
+            <div className="flex flex-col items-center p-1 sm:border-l border-black/10">
+              <span className="text-[9px] sm:text-[10px] text-zinc-500 font-bold uppercase">Category</span>
               <span className="font-extrabold text-blue-600 mt-0.5 truncate max-w-[80px]">{app.category}</span>
-              <span className="text-[10px] text-zinc-500">Pro</span>
+              <span className="text-[9px] sm:text-[10px] text-zinc-500">Pro</span>
             </div>
-            <div className="flex flex-col items-center border-l border-black/10">
-              <span className="text-[10px] text-zinc-500 font-bold uppercase">Size</span>
+            <div className="flex flex-col items-center p-1 border-l border-black/10">
+              <span className="text-[9px] sm:text-[10px] text-zinc-500 font-bold uppercase">Size</span>
               <span className="font-extrabold text-[#1d1d1f] mt-0.5">{app.size}</span>
-              <span className="text-[10px] text-zinc-500">Universal</span>
+              <span className="text-[9px] sm:text-[10px] text-zinc-500">Universal</span>
             </div>
           </div>
 
